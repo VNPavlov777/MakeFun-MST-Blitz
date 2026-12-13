@@ -1,0 +1,22 @@
+# Minimum Spanning Tree Blitz
+
+Python 3.13, standard library only. Run python main.py with one undirected
+graph on stdin. The header n m is followed by m triples u v weight with
+zero-based vertices. Assumes n >= 1. Prints the MST weight or -1 if disconnected.
+
+https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa
+
+Kruskal processes edges by weight. Each successful union selects a cheapest
+edge across a component cut, so the cut property preserves an optimal tree.
+After n-1 unions the forest spans all vertices. Fewer unions after exhausting
+the edges prove disconnection. The sampled cutoff partitions the edges into
+two ordered weight ranges. Even a poor sample preserves the full ordering
+between ranges. Union by size and path halving limit traversal costs.
+Worst case O(m log(m+1) + n) time and O(n+m) storage for bounded integers.
+Bulk parsing temporarily retains all split tokens, increasing peak memory.
+
+Run python -B verify.py to compare baseline.py and main.py against heap Prim.
+results.txt records five alternating CPU timings per version in milliseconds
+and their medians, including parsing from BytesIO and excluding process startup,
+graph generation and output. Windows process timer resolution is coarse.
+These synthetic measurements do not predict official scores.
