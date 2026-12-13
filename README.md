@@ -14,10 +14,13 @@ the edges prove disconnection. The sampled cutoff partitions the edges into
 two ordered weight ranges. Even a poor sample preserves the full ordering
 between ranges. Union by size and path halving limit traversal costs.
 Worst case O(m log(m+1) + n) time and O(n+m) storage for bounded integers.
-Bulk parsing temporarily retains all split tokens, increasing peak memory.
+Parsing uses 128 KiB blocks extended to a line boundary. For m = n-1 a
+connected graph is already a tree. In that case unions run in input order
+without sorting or retaining the edge list, using O(n) space plus one block.
 
 Run python -B verify.py to compare baseline.py and main.py against heap Prim.
-results.txt records five alternating CPU timings per version in milliseconds
+results.txt records the original pre-optimization trial at bf4cf27.
+It contains five alternating CPU timings per version in milliseconds
 and their medians, including parsing from BytesIO and excluding process startup,
 graph generation and output. Windows process timer resolution is coarse.
 These synthetic measurements do not predict official scores.
