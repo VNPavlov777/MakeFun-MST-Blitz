@@ -1,6 +1,7 @@
 # Minimum Spanning Tree Blitz
 
-Python 3.13, standard library only. Run python main.py with one undirected
+Python 3.13, standard library only. The official kit supplies /input/<id>.in
+and expects /output/<id>.out. Without /input, run python main.py with one undirected
 graph on stdin. The header n m is followed by m triples u v weight with
 zero-based vertices. Assumes n >= 1. Prints the MST weight or -1 if disconnected.
 

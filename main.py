@@ -1,3 +1,4 @@
+import os
 import sys
 from operator import itemgetter
 
@@ -51,5 +52,16 @@ def solve(stream):
     return -1
 
 
+def run(source="/input", target="/output"):
+    name = next(f for f in os.listdir(source) if f.endswith(".in"))
+    with open(os.path.join(source, name), "rb") as stream:
+        answer = solve(stream)
+    with open(os.path.join(target, name[:-3] + ".out"), "w") as out:
+        print(answer, file=out)
+
+
 if __name__ == "__main__":
-    print(solve(sys.stdin.buffer))
+    if os.path.isdir("/input"):
+        run()
+    else:
+        print(solve(sys.stdin.buffer))
