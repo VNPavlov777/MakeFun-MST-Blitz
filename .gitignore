@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.jsonl*
+*.tar.gz
+.env*
+*.key
+*.pem
+makefun-run.json
+transcripts/
+DEVELOPMENT.md
+*.log
