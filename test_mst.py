@@ -33,6 +33,19 @@ def prim(n, edges):
 
 
 class Tests(unittest.TestCase):
+    def test_equal_weight_components(self):
+        # Enough edges even after filtering loops, but two separate components.
+        edges = [(0, 1, 6), (1, 2, 6), (2, 0, 6), (3, 4, 6), (4, 4, 0)]
+        self.assertEqual(mst(BytesIO(encode(5, edges))), -1)
+        edges.append((2, 3, 6))
+        self.assertEqual(mst(BytesIO(encode(5, edges))), 24)
+
+    def test_late_cheaper_parallel_edge(self):
+        # A long equal prefix must not trigger premature termination.
+        chain = [(v, v + 1, 20) for v in range(32)]
+        chain.append((32, 31, 0))
+        self.assertEqual(mst(BytesIO(encode(33, chain))), 620)
+
     def test_contest_limits(self):
         n = 50_000
         weight = 2 * 10**18
