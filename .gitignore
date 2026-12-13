@@ -1,3 +1,4 @@
+/audit/
 __pycache__/
 *.pyc
 *.jsonl*
@@ -9,3 +10,9 @@ makefun-run.json
 transcripts/
 DEVELOPMENT.md
 *.log
+.makefun/credentials
+.makefun/keypairs/
+*.pfx
+*.p12
+*.tar
+*.zip

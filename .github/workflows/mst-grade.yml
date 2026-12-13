@@ -1,0 +1,38 @@
+name: MST public examples
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mst-grade.yml']
+permissions: {}
+jobs:
+  grade:
+    if: github.repository == 'VNPavlov777/MakeFun-MST-Blitz' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Verify public source and run the pinned Make.fun kit
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          docker version
+          node --version
+          slug=u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa
+          git init -q bot
+          git -C bot fetch -q --depth=1 "https://github.com/VNPavlov777/MakeFun-MST-Blitz.git" "$GITHUB_SHA"
+          git -C bot checkout -q --detach FETCH_HEAD
+          test "$(git -C bot rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C bot ls-files -z | python3 -c '
+          import sys
+          allowed = {b"main.py", b"LICENSE", b"README.md", b"baseline.py", b"verify.py", b"results.txt", b".gitignore", b".github/workflows/mst-grade.yml"}
+          files = set(sys.stdin.buffer.read().split(b"\0")[:-1])
+          if not {b"main.py", b"LICENSE"} <= files <= allowed:
+              sys.exit("Unexpected repository contents")
+          '
+          echo '01c2cc0e2fe1ed662305ef556f244b5511b8db070dbb89b513857bdce55cc15d  bot/main.py' | sha256sum -c -
+          curl --fail --silent --show-error --location --proto '=https' --retry 2 "https://make.fun/c/$slug/kit" -o kit.tar.gz
+          echo '37faab6c4cbf81a61dfb66e6d2ee3fbff8a808eb5e9bc2f38159de086742f820  kit.tar.gz' | sha256sum -c -
+          tar -xzf kit.tar.gz
+          cd "$slug-kit"
+          node cli/makefun.mjs grade-local --kit . --bot "$RUNNER_TEMP/bot" --driver docker
