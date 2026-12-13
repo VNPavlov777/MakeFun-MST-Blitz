@@ -20,7 +20,8 @@ jobs:
           node --version
           slug=u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa
           git init -q bot
-          git -C bot fetch -q --depth=1 "https://github.com/VNPavlov777/MakeFun-MST-Blitz.git" "$GITHUB_SHA"
+          # grade-local copies the repository and traverses both merge parents.
+          git -C bot fetch -q --no-tags "https://github.com/VNPavlov777/MakeFun-MST-Blitz.git" "$GITHUB_SHA"
           git -C bot checkout -q --detach FETCH_HEAD
           test "$(git -C bot rev-parse HEAD)" = "$GITHUB_SHA"
           git -C bot ls-files -z | python3 -c '
